@@ -5,7 +5,8 @@ const respuesta = await fetch("./personajes-6letras.json");
 const lista = await respuesta.json();
 const nombres = lista.map(nombre => limpiar(nombre));
 const contenedor = document.querySelector("#filas");
-const dia = numeroDeDia();
+const INICIO = Date.UTC(2026, 11, 28) / 86400000; // Día 0 del juego: 28/12/2026 (los meses empiezan en 0)
+const dia = numeroDeDia() - INICIO;
 const secreto = nombres[dia % nombres.length];
 const mensaje = document.getElementById("mensaje");
 let terminado = false;
@@ -125,6 +126,6 @@ if (guardada && guardada.dia === dia){
     intentoActual = palabra;
     dibujarFila();
     enviarIntento();
-    mensaje.innerText += "\n Vuelve mañana"
   }
+  if (terminado) mensaje.innerText += "\nVuelve mañana";
 }

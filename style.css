@@ -1,9 +1,17 @@
+@font-face {
+  font-family: "Fredoka";
+  src: url("./fuentes/Fredoka.ttf") format("truetype");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
   color-scheme: dark;
-  --fondo: #14171f;
-  --panel: #262b38;
-  --borde: #566079;
+  --fondo: #252625;
+  --panel: #24513c;
+  --borde: #d0d500;
   --texto: #f2f4f8;
+  --rojoo: #D62828;
 }
 
 * {
@@ -11,85 +19,95 @@
 }
 
 body {
-  display: grid;
-  grid-template-rows: auto 1fr auto;
-  gap: 1rem;
-  max-width: 40rem;
+  display: flex;
+  flex-direction: column;
   min-height: 100vh;
-  margin: 0 auto;
-  padding: 0.75rem;
-  background: var(--fondo);
+  margin: 0;
+  background-color: var(--fondo);
   color: var(--texto);
-  font-family: system-ui, sans-serif;
+}
+
+main {
+  flex: 1;
+  margin-bottom: 10px;
 }
 
 /* Cabecera */
 header {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
+  border-top: 3px solid var(--borde);
+  border-bottom: 1px solid var(--panel);
 }
 
 h1 {
-  margin: 0;
-  font-size: 1.4rem;
+  flex: 1;
+  margin: 5px;
+  padding: 10px;
+  padding-left: 65px;
+  font-size: 30px;
+  text-align: center;
+  font-family: "Fredoka", sans-serif;
 }
 
 button {
-  border: 0;
-  border-radius: 0.5rem;
-  background: var(--panel);
   color: var(--texto);
-  font: inherit;
   cursor: pointer;
 }
 
-button:hover {
-  filter: brightness(1.2);
+.top {
+  border: 0;
+  padding: 0 25px;
+  font-size: 25px;
+  background-color: var(--fondo);
 }
 
-#clickHelp {
-  width: 2.75rem;
-  height: 2.75rem;
+.top:hover {
+  background-color: var(--panel);
 }
 
-/* Tablero: las casillas encogen si el nombre es largo */
-#filas,
-#filas tbody {
-  display: grid;
-  gap: 0.35rem;
-}
-
-#filas tr {
-  display: flex;
-  justify-content: center;
-  gap: 0.35rem;
+/* Tablero */
+#filas {
+  margin: 20px auto 0;
 }
 
 #filas td {
-  display: grid;
-  flex: 0 1 3rem;
-  place-items: center;
-  min-width: 0;
-  height: 3rem;
-  padding: 0;
-  border-bottom: 3px solid var(--borde);
-  border-radius: 0.5rem;
-  background: var(--panel);
-  font-size: clamp(1rem, 5vw, 1.5rem);
-  font-weight: 700;
+  font-family: "Fredoka", sans-serif;
+  width: 60px;
+  height: 60px;
+  padding: .75;
+  border-radius: .5rem;
+  font-size: 45px;
+  font-weight: bold;
+  text-align: center;
+  background-color: #717272;
+}
+
+table{
+  border-collapse: separate;
+  border-spacing: 8px;
 }
 
 #mensaje {
-  min-height: 1.5rem;
-  margin: 1rem 0;
+  width: fit-content;
+  margin: 16px auto;
+  padding: 8px 16px;
+  border-radius: 8px;
   text-align: center;
+  background-color: #161716;
+  font-family: "Fredoka", sans-serif;
+}
+
+#mensaje:empty {
+  visibility: hidden;
 }
 
 /* Teclado */
 #teclado {
   display: grid;
   gap: 0.35rem;
+  max-width: 40rem;
+  margin: 0 auto;
+  padding: 0 0.75rem;
 }
 
 .fila-teclas {
@@ -99,41 +117,53 @@ button:hover {
 }
 
 .keyboard-key {
-  flex: 0 1 2.75rem;
-  min-width: 0;
-  height: 3rem;
+  flex: 0 2 2.75rem;
+  height: 3.5rem;
+  width: 2.5rem;
   padding: 0;
+  border: 0;
+  border-radius: 0.5rem;
+  background: #424543;
+  font: inherit;
+  font-family: "Fredoka", sans-serif;
+  font-weight: bold;
 }
 
 .keyboard-key[data-letter="Enter"],
 .keyboard-key[data-letter="Backspace"] {
-  flex-basis: 4rem;
+  flex-basis: 4.25rem;
 }
 
-/* Resultados. El orden importa: una tecla acumula clases y gana la última.
-   :is(#filas, #teclado) hace que ganen también al fondo de las casillas. */
+.keyboard-key:hover {
+  filter: brightness(1.2);
+}
+
+/* Resultados */
 :is(#filas, #teclado) .nada {
-  background: #454a54;
+  background: #3c403d;
   color: #ffffff;
+  font-family: "Fredoka", sans-serif;
 }
 
 :is(#filas, #teclado) .parcial {
-  background: #ff9f45;
-  color: #14171f;
+  background: #daa21e;
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
 }
 
 :is(#filas, #teclado) .igual {
-  background: #2ed3c6;
-  color: #14171f;
+  background: #2F6FDE;
+  color: #ffffff;
+  font-family: "Fredoka", sans-serif;
 }
 
-/* Instrucciones (sin display: el navegador oculta el dialog cerrado) */
 dialog {
   max-width: min(26rem, 90vw);
-  border: 1px solid var(--borde);
+  border: 1px solid var(--rojoo);
   border-radius: 0.75rem;
   background: var(--fondo);
   color: var(--texto);
+  font-family: "Fredoka", sans-serif;
 }
 
 dialog::backdrop {
@@ -146,10 +176,19 @@ dialog li {
 
 dialog button {
   padding: 0.6rem 1.2rem;
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  font: inherit;
+}
+
+dialog button:hover {
+  filter: brightness(1.2);
 }
 
 footer {
+  padding: 10px;
+  border-top: 1px solid var(--panel);
   color: #b4bccb;
-  font-size: 0.8rem;
   text-align: center;
 }

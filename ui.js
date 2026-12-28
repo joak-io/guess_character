@@ -125,5 +125,6 @@ if (guardada && guardada.dia === dia){
     intentoActual = palabra;
     dibujarFila();
     enviarIntento();
+    mensaje.innerText += "\n Vuelve mañana"
   }
 }

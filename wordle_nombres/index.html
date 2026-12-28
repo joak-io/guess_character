@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Adivina el personaje</title>
+  <meta name="description" content="Adivina el personaje de Marvel del día, letra por letra.">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <header>
+    <h1>Adivina el personaje</h1>
+    <button type="button" id="clickHelp" class="top" title="¿Cómo jugar?" aria-label="¿Cómo jugar?">?</button>
+
+  </header>
+
+  <main>
+    <table id="filas"></table>
+    <p id="mensaje" role="status"></p>
+    <div id="teclado">
+      <div class="fila-teclas">
+        <button type="button" class="keyboard-key" data-letter="Q">Q</button>
+        <button type="button" class="keyboard-key" data-letter="W">W</button>
+        <button type="button" class="keyboard-key" data-letter="E">E</button>
+        <button type="button" class="keyboard-key" data-letter="R">R</button>
+        <button type="button" class="keyboard-key" data-letter="T">T</button>
+        <button type="button" class="keyboard-key" data-letter="Y">Y</button>
+        <button type="button" class="keyboard-key" data-letter="U">U</button>
+        <button type="button" class="keyboard-key" data-letter="I">I</button>
+        <button type="button" class="keyboard-key" data-letter="O">O</button>
+        <button type="button" class="keyboard-key" data-letter="P">P</button>
+      </div>
+      <div class="fila-teclas">
+        <button type="button" class="keyboard-key" data-letter="A">A</button>
+        <button type="button" class="keyboard-key" data-letter="S">S</button>
+        <button type="button" class="keyboard-key" data-letter="D">D</button>
+        <button type="button" class="keyboard-key" data-letter="F">F</button>
+        <button type="button" class="keyboard-key" data-letter="G">G</button>
+        <button type="button" class="keyboard-key" data-letter="H">H</button>
+        <button type="button" class="keyboard-key" data-letter="J">J</button>
+        <button type="button" class="keyboard-key" data-letter="K">K</button>
+        <button type="button" class="keyboard-key" data-letter="L">L</button>
+        <button type="button" class="keyboard-key" data-letter="Ñ">Ñ</button>
+      </div>
+      <div class="fila-teclas">
+        <button type="button" class="keyboard-key" data-letter="Enter">Enter</button>
+        <button type="button" class="keyboard-key" data-letter="Z">Z</button>
+        <button type="button" class="keyboard-key" data-letter="X">X</button>
+        <button type="button" class="keyboard-key" data-letter="C">C</button>
+        <button type="button" class="keyboard-key" data-letter="V">V</button>
+        <button type="button" class="keyboard-key" data-letter="B">B</button>
+        <button type="button" class="keyboard-key" data-letter="N">N</button>
+        <button type="button" class="keyboard-key" data-letter="M">M</button>
+        <button type="button" class="keyboard-key" data-letter="Backspace" aria-label="Borrar">⌫</button>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    Proyecto personal, no oficial y sin ánimo de lucro. No está afiliado a Marvel ni a Disney.
+    Los nombres de los personajes pertenecen a sus respectivos propietarios.
+  </footer>
+
+  <dialog id="instrucciones">
+    <h2>Cómo jugar</h2>
+    <ul>
+      <li>Adivina el personaje de Marvel del día en 6 intentos.</li>
+      <li>Escribe un nombre con tantas letras como casillas y pulsa Enter.</li>
+      <li>Azul: la letra está en su sitio.</li>
+      <li>Amarillo: la letra está, pero en otro lugar.</li>
+      <li>Gris: la letra no está o ya no quedan más.</li>
+      <li>Los nombres van sin tildes. Cada día hay un personaje nuevo.</li>
+    </ul>
+    <form method="dialog">
+      <button>Cerrar</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="./ui.js"></script>
+</body>
+</html>

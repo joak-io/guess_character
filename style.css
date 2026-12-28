@@ -1,0 +1,155 @@
+:root {
+  color-scheme: dark;
+  --fondo: #14171f;
+  --panel: #262b38;
+  --borde: #566079;
+  --texto: #f2f4f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 1rem;
+  max-width: 40rem;
+  min-height: 100vh;
+  margin: 0 auto;
+  padding: 0.75rem;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: system-ui, sans-serif;
+}
+
+/* Cabecera */
+header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+h1 {
+  margin: 0;
+  font-size: 1.4rem;
+}
+
+button {
+  border: 0;
+  border-radius: 0.5rem;
+  background: var(--panel);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:hover {
+  filter: brightness(1.2);
+}
+
+#clickHelp {
+  width: 2.75rem;
+  height: 2.75rem;
+}
+
+/* Tablero: las casillas encogen si el nombre es largo */
+#filas,
+#filas tbody {
+  display: grid;
+  gap: 0.35rem;
+}
+
+#filas tr {
+  display: flex;
+  justify-content: center;
+  gap: 0.35rem;
+}
+
+#filas td {
+  display: grid;
+  flex: 0 1 3rem;
+  place-items: center;
+  min-width: 0;
+  height: 3rem;
+  padding: 0;
+  border-bottom: 3px solid var(--borde);
+  border-radius: 0.5rem;
+  background: var(--panel);
+  font-size: clamp(1rem, 5vw, 1.5rem);
+  font-weight: 700;
+}
+
+#mensaje {
+  min-height: 1.5rem;
+  margin: 1rem 0;
+  text-align: center;
+}
+
+/* Teclado */
+#teclado {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.fila-teclas {
+  display: flex;
+  justify-content: center;
+  gap: 0.25rem;
+}
+
+.keyboard-key {
+  flex: 0 1 2.75rem;
+  min-width: 0;
+  height: 3rem;
+  padding: 0;
+}
+
+.keyboard-key[data-letter="Enter"],
+.keyboard-key[data-letter="Backspace"] {
+  flex-basis: 4rem;
+}
+
+/* Resultados. El orden importa: una tecla acumula clases y gana la última.
+   :is(#filas, #teclado) hace que ganen también al fondo de las casillas. */
+:is(#filas, #teclado) .nada {
+  background: #454a54;
+  color: #ffffff;
+}
+
+:is(#filas, #teclado) .parcial {
+  background: #ff9f45;
+  color: #14171f;
+}
+
+:is(#filas, #teclado) .igual {
+  background: #2ed3c6;
+  color: #14171f;
+}
+
+/* Instrucciones (sin display: el navegador oculta el dialog cerrado) */
+dialog {
+  max-width: min(26rem, 90vw);
+  border: 1px solid var(--borde);
+  border-radius: 0.75rem;
+  background: var(--fondo);
+  color: var(--texto);
+}
+
+dialog::backdrop {
+  background: rgb(0 0 0 / 70%);
+}
+
+dialog li {
+  margin-bottom: 0.5rem;
+}
+
+dialog button {
+  padding: 0.6rem 1.2rem;
+}
+
+footer {
+  color: #b4bccb;
+  font-size: 0.8rem;
+  text-align: center;
+}

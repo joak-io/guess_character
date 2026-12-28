@@ -14,6 +14,11 @@ const intentos = [];
 const guardada = JSON.parse(localStorage.getItem("partida"));
 
 
+const instrucciones = document.querySelector("#instrucciones");
+document.querySelector("#clickHelp").addEventListener("click", () => {
+  instrucciones.showModal();
+});
+
 function numeroDeDia() {
   const hoy = new Date();
   return Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 86400000;
@@ -21,6 +26,7 @@ function numeroDeDia() {
 
 
 document.addEventListener("keydown", (evento) => {
+  if (instrucciones.open) return;
   if(evento.ctrlKey || evento.altKey || evento.metaKey){
     return; 
   }
@@ -34,7 +40,7 @@ document.addEventListener("keydown", (evento) => {
   }
 });
 
-console.log(secreto);
+//console.log(secreto);
 
 let intentoActual ="";
 let contador =0;

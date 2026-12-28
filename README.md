@@ -1,12 +1,14 @@
-# juego de personajes de Marvel
+# Adivina el personaje
  
-Juego tipo juego en JavaScript: hay que adivinar el nombre de un personaje de Marvel en un máximo de 6 intentos.
+Juego web en JavaScript: hay que adivinar, letra por letra, el nombre de un personaje de Marvel en un máximo de 6 intentos.
+
+> Proyecto personal, no oficial y sin ánimo de lucro. No está afiliado a Marvel ni a Disney. Los nombres de los personajes pertenecen a sus respectivos propietarios.
  
-> **Estado:** en desarrollo. La lógica del juego está terminada y funciona por consola. La interfaz web es el siguiente paso.
+> **Estado:** jugable en el navegador. El diseño definitivo está pendiente.
  
 ## Cómo se juega
  
-Se elige un personaje secreto al azar. Cada intento tiene que ser un nombre de la lista y tener el mismo número de letras que el secreto. Los intentos no válidos no gastan turno.
+Cada día hay un personaje secreto distinto. Cada intento tiene que tener el mismo número de letras que el secreto. Los intentos no válidos no gastan turno.
  
 Por cada letra, el juego responde:
  

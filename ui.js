@@ -1,15 +1,39 @@
 import { limpiar, validarLetras } from "./juego.js";
 
 const MAX_INTENTOS = 6;
-
 const respuesta = await fetch("./personajes-6letras.json");
 const lista = await respuesta.json();
-
 const nombres = lista.map(nombre => limpiar(nombre));
-
 const contenedor = document.querySelector("#filas");
+const dia = numeroDeDia();
+const secreto = nombres[dia % nombres.length];
+const mensaje = document.getElementById("mensaje");
+let terminado = false;
+const min = /^[a-z]$/i;
+const intentos = [];
+const guardada = JSON.parse(localStorage.getItem("partida"));
 
-const secreto = nombres[Math.floor(Math.random() * nombres.length)];
+
+function numeroDeDia() {
+  const hoy = new Date();
+  return Date.UTC(hoy.getFullYear(), hoy.getMonth(), hoy.getDate()) / 86400000;
+}
+
+
+document.addEventListener("keydown", (evento) => {
+  if(evento.ctrlKey || evento.altKey || evento.metaKey){
+    return; 
+  }
+  else if(evento.key == "Enter"){
+    evento.preventDefault();
+    procesarTecla(evento.key);
+  }else if(evento.key == "Backspace"){
+    procesarTecla(evento.key);
+  }else if(min.test(evento.key)){
+    procesarTecla(evento.key.toUpperCase());
+  }
+});
+
 console.log(secreto);
 
 let intentoActual ="";
@@ -18,12 +42,69 @@ let contador =0;
 document.querySelector("#teclado").addEventListener("click", (evento) => {
     const tecla = evento.target.dataset.letter;
     if(!tecla) return;
-    console.log(tecla);
-})
+    procesarTecla(tecla);
+});
 
-function dibujarFila(){}
+function dibujarFila(){
+  for (let i=0; i<secreto.length; i++){
+    let casilla = contenedor.rows[contador].cells[i];
+    casilla.textContent = intentoActual[i] ?? "";
+  }
+}
 
-function procesarTecla(tecla){}
+function procesarTecla(tecla){
+  if( !terminado){
+    mensaje.textContent = "";
+    if(tecla === "Enter"){
+      enviarIntento();
+    }else if (tecla == "Backspace"){
+      intentoActual = intentoActual.slice(0,-1);
+    }else if(intentoActual.length < secreto.length){
+      intentoActual += tecla;
+    }
+    dibujarFila();
+  }
+}
+
+
+function enviarIntento(){
+    let intento = intentoActual;
+    let resultado="";
+
+    if(intento.length !== secreto.length ){
+      mensaje.textContent = "Intento Inválido";
+      return;
+    }
+    
+    intentos.push(intento);
+    localStorage.setItem("partida", JSON.stringify({ dia, intentos }));
+    
+    resultado=validarLetras(intento, secreto);
+    for (let i=0; i<secreto.length; i++){
+      let casilla = contenedor.rows[contador].cells[i];
+      casilla.classList.add(resultado[i]);
+
+      const letra = intento[i];
+      const boton = document.querySelector(`[data-letter="${letra}"]`);
+      boton.classList.add(resultado[i]);
+    }
+
+    if(intento === secreto){
+      mensaje.textContent = "Ganaste";
+      terminado = true;
+      return;
+    }else if(contador === 5){
+      mensaje.textContent = "Perdiste, el personaje era " + secreto ;
+      terminado = true;
+      return;
+    }
+
+
+
+    contador++;
+    intentoActual = "";
+}
+
 
 for (let f = 0; f < MAX_INTENTOS; f++) {
   const fila = document.createElement("tr");
@@ -31,4 +112,12 @@ for (let f = 0; f < MAX_INTENTOS; f++) {
     fila.append(document.createElement("td"));
   }
   contenedor.append(fila);
+}
+
+if (guardada && guardada.dia === dia){
+  for (const palabra of guardada.intentos){
+    intentoActual = palabra;
+    dibujarFila();
+    enviarIntento();
+  }
 }

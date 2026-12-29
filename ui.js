@@ -44,11 +44,11 @@ document.addEventListener("keydown", (evento) => {
   }
 });
 
-document.addEventListener("click", async () =>{
+botonCompartir.document.addEventListener("click", async () =>{
   await navigator.clipboard.writeText(textoParaCompartir());
   botonCompartir.textContent = "¡Copiado!"
 }
-)
+);
 
 //console.log(secreto);
 

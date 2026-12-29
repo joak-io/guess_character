@@ -44,7 +44,7 @@ document.addEventListener("keydown", (evento) => {
   }
 });
 
-botonCompartir.document.addEventListener("click", async () =>{
+botonCompartir.addEventListener("click", async () =>{
   await navigator.clipboard.writeText(textoParaCompartir());
   botonCompartir.textContent = "¡Copiado!"
 }

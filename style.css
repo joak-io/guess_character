@@ -25,6 +25,7 @@ body {
   margin: 0;
   background-color: var(--fondo);
   color: var(--texto);
+  font-family: "Fredoka", sans-serif;
 }
 
 main {
@@ -39,12 +40,22 @@ header {
   border-bottom: 1px solid var(--panel);
 }
 
-h1 {
+.titulos{
   flex: 1;
+  padding: 10px;
+  padding-left: 50px;
+  text-align: center;
+}
+
+.titulos h1,
+.titulos p {
+  margin: 0;
+}
+
+h1 {
   margin: 5px;
   padding: 10px;
-  padding-left: 65px;
-  font-size: 30px;
+  font-size: min(30px, 6.5vw);
   text-align: center;
   font-family: "Fredoka", sans-serif;
 }
@@ -72,11 +83,11 @@ button {
 
 #filas td {
   font-family: "Fredoka", sans-serif;
-  width: 60px;
-  height: 60px;
-  padding: .75;
+  width: min(60px, 10vw);
+  height: min(60px, 10vw);
+  padding: 0;
   border-radius: .5rem;
-  font-size: 45px;
+  font-size: min(45px, 7vw);
   font-weight: bold;
   text-align: center;
   background-color: #717272;
@@ -84,7 +95,7 @@ button {
 
 table{
   border-collapse: separate;
-  border-spacing: 8px;
+  border-spacing: min(8px, 1vw);
 }
 
 #mensaje {
@@ -95,6 +106,29 @@ table{
   text-align: center;
   background-color: #161716;
   font-family: "Fredoka", sans-serif;
+}
+
+#compartir:not(.hidden) {
+  display: block;
+  width: fit-content;
+  margin: 16px auto;
+  padding: 8px 16px;
+  border-radius: 8px;
+  align-items: center;
+  text-align: center;
+  background-color: #161716;
+  font-family: "Fredoka", sans-serif;
+}
+
+#resultadoFinal {
+  white-space: pre-line;
+  text-align: center;
+}
+
+.acciones {
+  display: flex;
+  justify-content: center;
+  gap: 12px;
 }
 
 #mensaje:empty {
@@ -113,25 +147,28 @@ table{
 .fila-teclas {
   display: flex;
   justify-content: center;
-  gap: 0.25rem;
+  gap: 4px;
 }
 
 .keyboard-key {
-  flex: 0 2 2.75rem;
-  height: 3.5rem;
-  width: 2.5rem;
+  flex: 1;
+  min-width: 0;
+  max-width: 44px;
   padding: 0;
-  border: 0;
+  touch-action: manipulation;
   border-radius: 0.5rem;
   background: #424543;
   font: inherit;
   font-family: "Fredoka", sans-serif;
   font-weight: bold;
+  height: 64px;
+  border: none;
 }
 
 .keyboard-key[data-letter="Enter"],
 .keyboard-key[data-letter="Backspace"] {
-  flex-basis: 4.25rem;
+  flex: 1.5;
+  max-width: 68px;
 }
 
 .keyboard-key:hover {

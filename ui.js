@@ -1,19 +1,22 @@
 import { limpiar, validarLetras } from "./juego.js";
 
 const MAX_INTENTOS = 6;
-const respuesta = await fetch("./personajes-6letras.json");
+const respuesta = await fetch("./personajes.json");
 const lista = await respuesta.json();
 const nombres = lista.map(nombre => limpiar(nombre));
 const contenedor = document.querySelector("#filas");
-const INICIO = Date.UTC(2026, 11, 28) / 86400000; // Día 0 del juego: 28/12/2026 (los meses empiezan en 0)
-const dia = numeroDeDia() - INICIO;
-const secreto = nombres[dia % nombres.length];
+
+const INICIO = Date.UTC(2026, 11, 29) / 86400000; 
+const dia = numeroDeDia();
+const secreto = nombres[(dia - INICIO) % nombres.length];
+const botonCompartir = document.querySelector("#compartir");
+
 const mensaje = document.getElementById("mensaje");
 let terminado = false;
 const min = /^[a-z]$/i;
 const intentos = [];
 const guardada = JSON.parse(localStorage.getItem("partida"));
-
+const ultimaVisita = Number(localStorage.getItem("ultimaVisita"));
 
 const instrucciones = document.querySelector("#instrucciones");
 document.querySelector("#clickHelp").addEventListener("click", () => {
@@ -41,10 +44,39 @@ document.addEventListener("keydown", (evento) => {
   }
 });
 
+document.addEventListener("click", async () =>{
+  await navigator.clipboard.writeText(textoParaCompartir());
+  botonCompartir.textContent = "¡Copiado!"
+}
+)
+
 //console.log(secreto);
 
 let intentoActual ="";
 let contador =0;
+
+const EMOJIS = { igual: "🟦", parcial: "🟨", nada: "⬛"};
+
+function filaEmojis(resultado){
+  return resultado.map(estado => EMOJIS[estado]).join("");
+}
+
+function textoParaCompartir(){
+  const gano = intentos.at(-1) === secreto;
+  const puntaje = gano ? intentos.length : "X" ;
+  const filas = intentos.map(palabra => {
+    const palEmoji = validarLetras(palabra, secreto);
+    return filaEmojis(palEmoji);
+  });
+  return `Adivina el personaje #${dia - INICIO + 1} · ${puntaje}/${MAX_INTENTOS}
+${filas.join("\n")}
+${location.href}`;
+}
+
+function mostrarFinal(){
+  document.querySelector("#resultadoFinal").textContent = textoParaCompartir();
+  ganaste.showModal();
+}
 
 document.querySelector("#teclado").addEventListener("click", (evento) => {
     const tecla = evento.target.dataset.letter;
@@ -99,15 +131,14 @@ function enviarIntento(){
     if(intento === secreto){
       mensaje.textContent = "Ganaste";
       terminado = true;
+      mostrarFinal();
       return;
     }else if(contador === 5){
       mensaje.textContent = "Perdiste, el personaje era " + secreto ;
       terminado = true;
+      mostrarFinal();
       return;
     }
-
-
-
     contador++;
     intentoActual = "";
 }
@@ -129,3 +160,10 @@ if (guardada && guardada.dia === dia){
   }
   if (terminado) mensaje.innerText += "\nVuelve mañana";
 }
+
+if (dia - ultimaVisita >=7){
+  instrucciones.showModal();
+} 
+
+
+localStorage.setItem("ultimaVisita", dia);

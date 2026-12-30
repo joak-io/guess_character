@@ -129,7 +129,7 @@ function enviarIntento(){
     }
 
     if(intento === secreto){
-      mensaje.textContent = "Ganaste";
+      mensaje.innerText = "Ganaste\nVuelve mañana";
       terminado = true;
       mostrarFinal();
       return;
@@ -158,7 +158,6 @@ if (guardada && guardada.dia === dia){
     dibujarFila();
     enviarIntento();
   }
-  if (terminado) mensaje.innerText += "\nVuelve mañana";
 }
 
 if (dia - ultimaVisita >=7){

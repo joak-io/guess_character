@@ -6,11 +6,14 @@ const lista = await respuesta.json();
 const nombres = lista.map(nombre => limpiar(nombre));
 const contenedor = document.querySelector("#filas");
 
-const INICIO = Date.UTC(2026, 11, 29) / 86400000; 
+const INICIO = Date.UTC(2026, 11, 31) / 86400000;
 const dia = numeroDeDia();
-const secreto = nombres[(dia - INICIO) % nombres.length];
+const numero = Math.max(0, dia - INICIO);
+
+const secreto = nombres[numero % nombres.length];
 const botonCompartir = document.querySelector("#compartir");
 
+const ganaste = document.querySelector("#ganaste");
 const mensaje = document.getElementById("mensaje");
 let terminado = false;
 const min = /^[a-z]$/i;
@@ -29,8 +32,8 @@ function numeroDeDia() {
 }
 
 
-document.addEventListener("keydown", (evento) => {
-  if (instrucciones.open) return;
+document.addEventListener("keydown", (evento) => {  
+  if (instrucciones.open || ganaste.open) return;
   if(evento.ctrlKey || evento.altKey || evento.metaKey){
     return; 
   }
@@ -50,7 +53,6 @@ botonCompartir.addEventListener("click", async () =>{
 }
 );
 
-//console.log(secreto);
 
 let intentoActual ="";
 let contador =0;
@@ -68,9 +70,9 @@ function textoParaCompartir(){
     const palEmoji = validarLetras(palabra, secreto);
     return filaEmojis(palEmoji);
   });
-  return `Adivina el personaje #${dia - INICIO + 1} · ${puntaje}/${MAX_INTENTOS}
+return `Adivina el personaje #${numero + 1} · ${puntaje}/${MAX_INTENTOS}
 ${filas.join("\n")}
-${location.href}`;
+${location.origin}`;
 }
 
 function mostrarFinal(){
@@ -94,7 +96,7 @@ function dibujarFila(){
 function procesarTecla(tecla){
   if( !terminado){
     mensaje.textContent = "";
-    if(tecla === "Enter"){
+    if(tecla == "Enter"){
       enviarIntento();
     }else if (tecla == "Backspace"){
       intentoActual = intentoActual.slice(0,-1);
@@ -111,7 +113,7 @@ function enviarIntento(){
     let resultado="";
 
     if(intento.length !== secreto.length ){
-      mensaje.textContent = "Intento Inválido";
+      mensaje.textContent = "Faltan Letras";
       return;
     }
     
@@ -133,8 +135,8 @@ function enviarIntento(){
       terminado = true;
       mostrarFinal();
       return;
-    }else if(contador === 5){
-      mensaje.textContent = "Perdiste, el personaje era " + secreto ;
+    }else if(contador === MAX_INTENTOS - 1 ){
+      mensaje.innerText = "Perdiste, el personaje era " + secreto + "\nVuelve mañana" ;
       terminado = true;
       mostrarFinal();
       return;

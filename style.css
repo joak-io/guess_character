@@ -53,11 +53,8 @@ header {
 }
 
 h1 {
-  margin: 5px;
   padding: 10px;
   font-size: min(30px, 6.5vw);
-  text-align: center;
-  font-family: "Fredoka", sans-serif;
 }
 
 button {
@@ -82,7 +79,6 @@ button {
 }
 
 #filas td {
-  font-family: "Fredoka", sans-serif;
   width: min(60px, 10vw);
   height: min(60px, 10vw);
   padding: 0;
@@ -105,20 +101,8 @@ table{
   border-radius: 8px;
   text-align: center;
   background-color: #161716;
-  font-family: "Fredoka", sans-serif;
 }
 
-#compartir:not(.hidden) {
-  display: block;
-  width: fit-content;
-  margin: 16px auto;
-  padding: 8px 16px;
-  border-radius: 8px;
-  align-items: center;
-  text-align: center;
-  background-color: #161716;
-  font-family: "Fredoka", sans-serif;
-}
 
 #resultadoFinal {
   white-space: pre-line;
@@ -159,7 +143,6 @@ table{
   border-radius: 0.5rem;
   background: #424543;
   font: inherit;
-  font-family: "Fredoka", sans-serif;
   font-weight: bold;
   height: 64px;
   border: none;
@@ -179,19 +162,16 @@ table{
 :is(#filas, #teclado) .nada {
   background: #161716;
   color: #ffffff;
-  font-family: "Fredoka", sans-serif;
 }
 
 :is(#filas, #teclado) .parcial {
   background: #daa21e;
   color: #ffffff;
-  font-family: "Fredoka", sans-serif;
 }
 
 :is(#filas, #teclado) .igual {
   background: #2F6FDE;
   color: #ffffff;
-  font-family: "Fredoka", sans-serif;
 }
 
 dialog {
@@ -200,7 +180,6 @@ dialog {
   border-radius: 0.75rem;
   background: var(--fondo);
   color: var(--texto);
-  font-family: "Fredoka", sans-serif;
 }
 
 dialog::backdrop {
